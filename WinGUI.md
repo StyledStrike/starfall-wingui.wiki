@@ -40,7 +40,7 @@ Panel docking modes, used on `Panel:Dock`.
 
 #### WinGUI.CONTENT_ALIGN
 
-Content alignment for labels and derivates, used on `Panel:SetContentAlignment`.
+Content alignment for labels and derivates, used on `Label:SetContentAlignment`.
 
 | Name                        |
 |-----------------------------|
