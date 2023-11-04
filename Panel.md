@@ -34,7 +34,7 @@ number, number = Panel:GetAbsolutePos()
 
 Returns the screen position of this panel.
 
-#### Panel:AAAAA
+#### Panel:ScreenToLocal
 
 ```lua
 number, number = Panel:ScreenToLocal( x number, y number )
