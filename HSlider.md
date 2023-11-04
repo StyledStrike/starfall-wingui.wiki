@@ -18,4 +18,4 @@ This panel inherits fields and functions from the `Panel` class.
 HSlider.OnChange = function( value number ) ... end
 ```
 
-Optional function, called when the the slider's value is changed by the user.
+Optional function, called when the slider's value is changed by the user.
