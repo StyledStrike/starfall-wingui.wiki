@@ -19,6 +19,8 @@ This panel inherits fields and functions from the `Panel` class.
 ComboBox.OnSelect = function( index integer, item string ) ... end
 ```
 
+**This can be overwritten safely.**
+
 Optional function, called when a item is selected.
 
 #### ComboBox:Clear
