@@ -73,7 +73,7 @@ Content alignment for labels and derivates, used on `Label:SetContentAlignment`.
 WinGUI:ConfigureDesktop( x number, y number, w number, h number )
 ```
 
-Set the desktop position and size. You should call this first before trying to use `Window:Center`. All this does is change position/size of the [root panel](#about-the-root-panel).
+Set the desktop position and size. You should call this first before trying to create windows. All this does is change position/size of the [root panel](#about-the-root-panel).
 
 #### WinGUI:Register
 
