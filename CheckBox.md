@@ -16,4 +16,6 @@ This panel inherits fields and functions from the `Label` class.
 CheckBox.OnChange = function( isChecked boolean ) ... end
 ```
 
+**This can be overwritten safely.**
+
 Optional function, called when the checkbox is check/unchecked by the user.
