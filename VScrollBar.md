@@ -17,6 +17,8 @@ This panel inherits fields and functions from the `Panel` class.
 VScrollBar.OnScroll = function( offset number ) ... end
 ```
 
+**This can be overwritten safely.**
+
 Called when the scroll position changes. Depends on the size of the canvas.
 
 #### VScrollBar:SetCanvas
