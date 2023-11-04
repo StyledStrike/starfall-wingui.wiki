@@ -107,7 +107,7 @@ Panel = WinGUI:OpenContextMenu( x integer?, y integer?, w integer?, h integer? )
 
 Creates a panel that is automatically removed when the mouse clicks anywhere else on the screen. When the position is omitted, the panel is created at the mouse position.
 
-### WinGUI:CloseContextMenu
+#### WinGUI:CloseContextMenu
 
 ```lua
 WinGUI:CloseContextMenu()
