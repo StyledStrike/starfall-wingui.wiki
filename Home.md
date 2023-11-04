@@ -4,6 +4,10 @@ Here you can find more details about panels and their properties.
 
 You can find a quick start guide [here](https://github.com/StyledStrike/starfall-wingui).
 
+## The WinGUI library
+
+To check out the included functions and docking/content alignment constants, see [the main library table here](https://github.com/StyledStrike/starfall-wingui/wiki/WinGUI).
+
 ## Panel list
 
 ### [Button](https://github.com/StyledStrike/starfall-wingui/wiki/Button)
