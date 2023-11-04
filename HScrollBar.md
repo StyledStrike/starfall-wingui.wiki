@@ -1,0 +1,3 @@
+The `HScrollBar` class... There isn't much to see here because...
+
+This panel inherits fields and functions from the `VScrollBar` class.
