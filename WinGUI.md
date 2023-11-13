@@ -75,6 +75,16 @@ WinGUI:ConfigureDesktop( x number, y number, w number, h number )
 
 Set the desktop position and size. You should call this first before trying to create windows. All this does is change position/size of the [root panel](#about-the-root-panel).
 
+#### WinGUI:SetChatInputEnabled
+
+```lua
+WinGUI:SetChatInputEnabled( bool enable )
+```
+
+When true, WinGUI will use the chat box for text input.
+
+When false, WinGUI will lock the user's controls and use keys from the `inputPressed` hook to allow you to edit/navigate text. This is limited to alpha-numeric characters from the latin alphabet and a few symbols from a keyboard with a US layout.
+
 #### WinGUI:Register
 
 ```lua
