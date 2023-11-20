@@ -31,4 +31,6 @@ end
 Button.OnClick = function() ... end
 ```
 
+**This can be overwritten safely.**
+
 Optional function, called when the button is clicked.
