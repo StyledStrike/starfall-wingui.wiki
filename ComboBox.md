@@ -4,7 +4,7 @@ This panel inherits fields and functions from the [`Panel`](https://github.com/S
 
 ## Example
 
-Create a window and add a check box to it.
+Create a window and add a ComboBox to it.
 
 ```lua
 local window = WinGUI:Create( "Window" )
