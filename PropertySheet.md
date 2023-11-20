@@ -37,7 +37,7 @@ button:Dock( WinGUI.DOCK.TOP )
 -- Create our third tab
 local thirdPanel = sheet:AddTab( "Third Tab" )
 
--- then add a button to close it
+-- then add a button that closes it
 local buttonCloseTab = WinGUI:Create( "Button", thirdPanel )
 buttonCloseTab.text = "Close the third tab"
 buttonCloseTab:Dock( WinGUI.DOCK.TOP )
@@ -47,7 +47,7 @@ buttonCloseTab.OnClick = function()
     sheet:CloseTabByPanel( thirdPanel )
 
     -- or close a tab by a specific index
-    sheet:CloseTabByIndex( 3 )
+    -- sheet:CloseTabByIndex( 3 )
 end
 ```
 
