@@ -4,7 +4,7 @@ This panel inherits fields and functions from the [`Panel`](https://github.com/S
 
 ## Example
 
-Create a window and add a horizontal slider to it.
+Create a window and add a few horizontal sliders with different values.
 
 ```lua
 local window = WinGUI:Create( "Window" )
