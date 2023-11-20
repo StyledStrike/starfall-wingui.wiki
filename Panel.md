@@ -26,6 +26,14 @@ Panel:Setup()
 
 Called when the panel is created. 
 
+#### Panel:Remove
+
+```lua
+Panel:Remove()
+```
+
+Marks this panel and its children for removal next frame.
+
 #### Panel:GetAbsolutePos
 
 ```lua
@@ -64,7 +72,7 @@ Marks this panel and its children with a invalid layout flag.
 number, number, number, number = Panel:GetBoundsFromParent()
 ```
 
-Calculates the limits of this panel bounds based on its parent.
+Calculates the limits of this panel bounds based on its parent. Used by the `Window` class to figure out how large it can be when moving/resizing/maximizing.
 Returns `minX`, `minY`, `maxX`, `maxY`.
 
 #### Panel:SetVisible
@@ -73,7 +81,7 @@ Returns `minX`, `minY`, `maxX`, `maxY`.
 Panel:SetVisible( visible boolean )
 ```
 
-Set if this panel should be rendered and clickable.
+Set if this panel should be rendered and be clickable.
 
 #### Panel:SetDimensions
 
@@ -81,7 +89,7 @@ Set if this panel should be rendered and clickable.
 Panel:SetDimensions( x integer, y integer, w integer, h integer )
 ```
 
-Set this panel's position and size. It's limited to stay inside the parent.
+Set this panel's position and size. It's limited to stay inside the parent (See [`Panel:GetBoundsFromParent`](#panelgetboundsfromparent)).
 
 #### Panel:SizeToChildren
 
@@ -208,6 +216,8 @@ Returning `true` will tell WinGUI that this panel accepted the event, and will s
 Panel:OnMouseDrag( x integer, y integer )
 ```
 
+**This can be overwritten safely on child classes.**
+
 Optional function, called when the mouse moves while still being pressed, but only if you returned `true` on the `Panel:OnMousePress` event.
 
 #### Panel:OnMouseRelease
@@ -216,6 +226,8 @@ Optional function, called when the mouse moves while still being pressed, but on
 Panel:OnMouseRelease()
 ```
 
+**This can be overwritten safely on child classes.**
+
 Optional function, called when the mouse is released, but only if you returned `true` on the `Panel:OnMousePress` event.
 
 #### Panel:OnMouseWheel
@@ -223,6 +235,8 @@ Optional function, called when the mouse is released, but only if you returned `
 ```lua
 boolean = Panel:OnMouseWheel( delta number )
 ```
+
+**This can be overwritten safely on child classes.**
 
 Optional function, called when the mouse wheel turns. 
 
