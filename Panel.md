@@ -45,7 +45,7 @@ Returns the screen position of this panel.
 #### Panel:ScreenToLocal
 
 ```lua
-number, number = Panel:ScreenToLocal( x number, y number )
+number, number = Panel:ScreenToLocal( x: number, y: number )
 ```
 
 Convert a screen position to a position local to this panel.
@@ -78,7 +78,7 @@ Returns `minX`, `minY`, `maxX`, `maxY`.
 #### Panel:SetVisible
 
 ```lua
-Panel:SetVisible( visible boolean )
+Panel:SetVisible( visible: boolean )
 ```
 
 Set if this panel should be rendered and be clickable.
@@ -86,7 +86,7 @@ Set if this panel should be rendered and be clickable.
 #### Panel:SetDimensions
 
 ```lua
-Panel:SetDimensions( x integer, y integer, w integer, h integer )
+Panel:SetDimensions( x: integer, y: integer, w: integer, h: integer )
 ```
 
 Set this panel's position and size. It's limited to stay inside the parent (See [`Panel:GetBoundsFromParent`](#panelgetboundsfromparent)).
@@ -94,7 +94,7 @@ Set this panel's position and size. It's limited to stay inside the parent (See 
 #### Panel:SizeToChildren
 
 ```lua
-Panel:SizeToChildren( sizeW boolean, sizeH boolean )
+Panel:SizeToChildren( sizeW: boolean, sizeH: boolean )
 ```
 
 Set this panel's size to the total size of its children.
@@ -103,7 +103,7 @@ The `sizeW` and `sizeH` parameters are `false` by default, therefore, calling th
 #### Panel:Dock
 
 ```lua
-Panel:Dock( mode WinGUI.DOCK )
+Panel:Dock( mode: WinGUI.DOCK )
 ```
 
 Fixate the panel to a certain location on it's parent. See [docking modes here](https://github.com/StyledStrike/starfall-wingui/wiki/WinGUI#winguidock).
@@ -111,7 +111,7 @@ Fixate the panel to a certain location on it's parent. See [docking modes here](
 #### Panel:DockMargin
 
 ```lua
-Panel:DockMargin( left integer, top integer, right integer, bottom integer )
+Panel:DockMargin( left: integer, top: integer, right: integer, bottom: integer )
 ```
 
 Set the margins when docking this panel.
@@ -119,7 +119,7 @@ Set the margins when docking this panel.
 #### Panel:DockPadding
 
 ```lua
-Panel:DockPadding( left integer, top integer, right integer, bottom integer )
+Panel:DockPadding( left: integer, top: integer, right: integer, bottom: integer )
 ```
 
 Set the padding for this panel's children.
@@ -135,7 +135,7 @@ Called whenever the panel's layout needs to be updated.
 #### Panel:MakePopup
 
 ```lua
-Panel:MakePopup( unfocusOthers boolean )
+Panel:MakePopup( unfocusOthers: boolean )
 ```
 
 Bring a panel to the end of it's parent's children list, thus placing it in the front.
@@ -145,7 +145,7 @@ Set `unfocusOthers` to true if you want the other chldren to know they are being
 #### Panel:Render
 
 ```lua
-Panel:Render( x integer, y integer, w integer, h integer )
+Panel:Render( x: integer, y: integer, w: integer, h: integer )
 ```
 
 **This can be overwritten safely on child classes.**
@@ -155,7 +155,7 @@ Draws the base panel.
 #### Panel:RenderPressed
 
 ```lua
-Panel:RenderPressed( x integer, y integer, w integer, h integer )
+Panel:RenderPressed( x: integer, y: integer, w: integer, h: integer )
 ```
 
 Draws a "pressed" version of the base panel.
@@ -163,7 +163,7 @@ Draws a "pressed" version of the base panel.
 #### Panel:RenderInput
 
 ```lua
-Panel:RenderInput( x integer, y integer, w integer, h integer, backgroundColor Color? )
+Panel:RenderInput( x: integer, y: integer, w: integer, h: integer, backgroundColor: Color? )
 ```
 
 Draws a "text field" version of the base panel. 
@@ -201,7 +201,7 @@ Optional function, called when this panel (or it's parent) is unfocused.
 #### Panel:OnMousePress
 
 ```lua
-boolean = Panel:OnMousePress( x integer, y integer )
+boolean = Panel:OnMousePress( x: integer, y: integer )
 ```
 
 **This can be overwritten safely on child classes.**
@@ -213,7 +213,7 @@ Returning `true` will tell WinGUI that this panel accepted the event, and will s
 #### Panel:OnMouseDrag
 
 ```lua
-Panel:OnMouseDrag( x integer, y integer )
+Panel:OnMouseDrag( x: integer, y: integer )
 ```
 
 **This can be overwritten safely on child classes.**
@@ -233,7 +233,7 @@ Optional function, called when the mouse is released, but only if you returned `
 #### Panel:OnMouseWheel
 
 ```lua
-boolean = Panel:OnMouseWheel( delta number )
+boolean = Panel:OnMouseWheel( delta: number )
 ```
 
 **This can be overwritten safely on child classes.**
