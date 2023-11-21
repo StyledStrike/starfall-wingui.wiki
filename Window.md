@@ -1,6 +1,31 @@
 This page shows the contents of the `Window` class.
 
-This panel inherits fields and functions from the `Panel` class.
+This panel inherits fields and functions from the [`Panel`](https://github.com/StyledStrike/starfall-wingui/wiki/Panel) class.
+
+## Example
+
+```lua
+local window = WinGUI:Create( "Window" )
+window.w = 500
+window.h = 400
+window.moveable = true
+window.resizable = true
+window.minWidth = 200
+window.minHeight = 100
+window:SetTitle( "Hello world!" )
+window:SetCloseable( true )
+window:SetMaximizable( true )
+window:Center()
+window:MakePopup()
+
+window.OnResize = function()
+    print( "Window has been resized to " .. window.w .. "x" .. window.h )
+end
+
+window.OnClose = function()
+    print( "Window has been closed!" )
+end
+```
 
 ## Fields
 
@@ -33,7 +58,7 @@ Called repeatedly when the window is being resized.
 #### Window:SetTitle
 
 ```lua
-Window:SetTitle( title string )
+Window:SetTitle( title: string )
 ```
 
 Set this window's title.
@@ -41,7 +66,7 @@ Set this window's title.
 #### Window:SetCloseable
 
 ```lua
-Window:SetCloseable( closeable boolean )
+Window:SetCloseable( closeable: boolean )
 ```
 
 Should this window show a close button?
@@ -49,7 +74,7 @@ Should this window show a close button?
 #### Window:SetMaximizable
 
 ```lua
-Window:SetMaximizable( maximizable boolean )
+Window:SetMaximizable( maximizable: boolean )
 ```
 
 Should this window show a minimize/maximize button?
@@ -57,7 +82,7 @@ Should this window show a minimize/maximize button?
 #### Window:SetMaximized
 
 ```lua
-Window:SetMaximized( maximized boolean )
+Window:SetMaximized( maximized: boolean )
 ```
 
 Set if this window should be maximized or not.
