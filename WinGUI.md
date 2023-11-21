@@ -1,4 +1,4 @@
-This page shows the contents of the `WinGUI` table returned after including it on your script.
+This page shows the contents of the `WinGUI` table that you included on your script.
 
 ## Constants
 
@@ -23,11 +23,11 @@ A list of the theme fonts.
 |-------------|-------------|
 | FONTS.icons | Used on icons.
 | FONTS.title | Used on title bars.
-| FONTS.text  | Used on everything else.
+| FONTS.text  | Default for everything else.
 
 #### WinGUI.DOCK
 
-Panel docking modes, used on `Panel:Dock`.
+Panel docking modes, used on [`Panel:Dock`](https://github.com/StyledStrike/starfall-wingui/wiki/Panel#paneldock).
 
 | Name        | Description |
 |-------------|-------------|
@@ -40,7 +40,7 @@ Panel docking modes, used on `Panel:Dock`.
 
 #### WinGUI.CONTENT_ALIGN
 
-Content alignment for labels and derivates, used on `Label:SetContentAlignment`.
+Content alignment for labels and derivates, used on [`Label:SetContentAlignment`](https://github.com/StyledStrike/starfall-wingui/wiki/Label#labelsetcontentalignment).
 
 | Name                        |
 |-----------------------------|
@@ -70,7 +70,7 @@ Content alignment for labels and derivates, used on `Label:SetContentAlignment`.
 #### WinGUI:ConfigureDesktop
 
 ```lua
-WinGUI:ConfigureDesktop( x number, y number, w number, h number )
+WinGUI:ConfigureDesktop( x: number, y: number, w: number, h: number )
 ```
 
 Set the desktop position and size. You should call this first before trying to create windows. All this does is change position/size of the [root panel](#about-the-root-panel).
@@ -78,17 +78,17 @@ Set the desktop position and size. You should call this first before trying to c
 #### WinGUI:SetChatInputEnabled
 
 ```lua
-WinGUI:SetChatInputEnabled( bool enable )
+WinGUI:SetChatInputEnabled( enable: boolean )
 ```
 
-When true, WinGUI will use the chat box for text input.
+When `true`, WinGUI will use the chat box for text input.
 
-When false, WinGUI will lock the user's controls and use keys from the `inputPressed` hook to allow you to edit/navigate text. This is limited to alpha-numeric characters from the latin alphabet and a few symbols from a keyboard with a US layout.
+When `false`, WinGUI will lock the user's controls and use keys from the `inputPressed` hook to allow you to edit/navigate text. This is limited to alpha-numeric characters from the latin alphabet and a few symbols from a keyboard with a US layout.
 
 #### WinGUI:Register
 
 ```lua
-table = WinGUI:Register( class string, parentClass string? )
+table = WinGUI:Register( class: string, parentClass: string? )
 ```
 
 Create and register a panel table that can be instantiated later. Used to create new types of panels.
@@ -96,7 +96,7 @@ Create and register a panel table that can be instantiated later. Used to create
 #### WinGUI:Create
 
 ```lua
-Panel = WinGUI:Create( class string, parent Panel? )
+Panel = WinGUI:Create( class: string, parent: Panel? )
 ```
 
 Creates a panel by the specified classname. If a parent panel is not specified, it defaults to the root panel.
@@ -104,15 +104,15 @@ Creates a panel by the specified classname. If a parent panel is not specified, 
 #### WinGUI:Remove
 
 ```lua
-WinGUI:Remove( panel Panel )
+WinGUI:Remove( panel: Panel )
 ```
 
-Removes a panel instance and all of it's children.
+Marks a panel instance and its children for removal next frame.
 
 #### WinGUI:OpenContextMenu
 
 ```lua
-Panel = WinGUI:OpenContextMenu( x integer?, y integer?, w integer?, h integer? )
+Panel = WinGUI:OpenContextMenu( x: integer?, y: integer?, w: integer?, h: integer? )
 ```
 
 Creates a panel that is automatically removed when the mouse clicks anywhere else on the screen. When the position is omitted, the panel is created at the mouse position.
@@ -128,7 +128,7 @@ Closes any existing context menu panel.
 #### WinGUI:FocusOnEntry
 
 ```lua
-WinGUI:FocusOnEntry( panel TextEntry? )
+WinGUI:FocusOnEntry( panel: TextEntry? )
 ```
 
 Set the currently focused text entry panel (or derivatives).
@@ -136,7 +136,7 @@ Set the currently focused text entry panel (or derivatives).
 #### WinGUI:OnKeyPress
 
 ```lua
-WinGUI:OnKeyPress( key number )
+WinGUI:OnKeyPress( key: number )
 ```
 
 **Used internally. Although you can call and/or override this, you probably shouldn't.**
@@ -146,7 +146,7 @@ Called when a key was pressed. (see Starfall's `KEY` enum)
 #### WinGUI:GetPanelAt
 
 ```lua
-Panel? = WinGUI:GetPanelAt( x integer, y integer )
+Panel? = WinGUI:GetPanelAt( x: integer, y: integer )
 ```
 
 Try to find the first clickable panel under a certain position. Returns `nil` on failure.
@@ -154,7 +154,7 @@ Try to find the first clickable panel under a certain position. Returns `nil` on
 #### WinGUI:MousePress
 
 ```lua
-WinGUI:MousePress( x integer, y integer )
+WinGUI:MousePress( x: integer, y: integer )
 ```
 
 **Used internally. Although you can call and/or override this, you probably shouldn't.**
@@ -170,7 +170,7 @@ Handle mouse release events on panels.
 #### WinGUI:OnMouseWheel
 
 ```lua
-WinGUI:OnMouseWheel( delta number, x integer, y integer )
+WinGUI:OnMouseWheel( delta: number, x: integer, y: integer )
 ```
 
 **Used internally. Although you can call and/or override this, you probably shouldn't.**
@@ -186,7 +186,7 @@ Updates the mouse, keyboard and panel layouts.
 #### WinGUI.PushClipping
 
 ```lua
-WinGUI.PushClipping( x integer, y integer, w integer, h integer )
+WinGUI.PushClipping( x: integer, y: integer, w: integer, h: integer )
 ```
 
 Pushes a clip to the stack, limiting the rendering to a confined space. Panels rendered while this clip is active can only be clicked if they are inside it. This will obey the bounds of the last pushed clip.
@@ -195,11 +195,17 @@ Pushes a clip to the stack, limiting the rendering to a confined space. Panels r
 
 Restores the previous clip if it exists, otherwise disables clipping entirely. 
 
+#### WinGUI:Think
+
+**Used internally. Although you can call and/or override this, you probably shouldn't.**
+
+Updates the mouse, keyboard and panel layouts.
+
 #### WinGUI:Render
 
 **Used internally. Although you can call and/or override this, you probably shouldn't.**
 
-Reset render clipping, the panel draw order, then recursively renders all panels.
+Reset render clipping, the panel draw order, then recursively renders all visible panels.
 
 ## About the root panel
 
