@@ -1,6 +1,6 @@
 This page shows the contents of the `VScrollBar` class.
 
-This panel inherits fields and functions from the `Panel` class.
+This panel inherits fields and functions from the [`Panel`](https://github.com/StyledStrike/starfall-wingui/wiki/Panel) class.
 
 ## Fields
 
@@ -14,7 +14,7 @@ This panel inherits fields and functions from the `Panel` class.
 #### VScrollBar.OnScroll
 
 ```lua
-VScrollBar.OnScroll = function( offset number ) ... end
+VScrollBar.OnScroll = function( offset: number ) ... end
 ```
 
 **This can be overwritten safely.**
@@ -24,7 +24,7 @@ Called when the scroll position changes. Depends on the size of the canvas.
 #### VScrollBar:SetCanvas
 
 ```lua
-VScrollBar:SetCanvas( viewSize number, canvasSize number )
+VScrollBar:SetCanvas( viewSize: number, canvasSize: number )
 ```
 
 Configure how large the canvas is, and it's viewing window.
@@ -34,7 +34,7 @@ Configure how large the canvas is, and it's viewing window.
 #### VScrollBar:SetScroll
 
 ```lua
-VScrollBar:SetScroll( offset number )
+VScrollBar:SetScroll( offset: number )
 ```
 
 Set and validate the scroll position.
