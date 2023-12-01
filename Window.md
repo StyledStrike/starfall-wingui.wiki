@@ -116,7 +116,7 @@ Closes this window, removing all of it's children.
 #### Window:IsBeingMoved()
 
 ```lua
-boolean = Window:IsBeingResized()
+boolean = Window:IsBeingMoved()
 ```
 
 Is the window being moved by the user?
