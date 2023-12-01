@@ -36,6 +36,7 @@ end
 | Window.minWidth | integer | Min. width the user can resize the window to.
 | Window.minHeight | integer | Min. height the user can resize the window to.
 | Window._maximized | boolean | Is the window maximized? Do not modify directly.
+| Window._focused | boolean | Is the window focused? Do not modify directly.
 
 ## Methods
 
