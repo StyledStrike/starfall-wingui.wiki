@@ -112,3 +112,11 @@ Window:Close()
 ```
 
 Closes this window, removing all of it's children.
+
+#### boolean = Window:IsBeingMoved()
+
+Is the window being moved by the user?
+
+#### boolean = Window:IsBeingResized()
+
+Is the window being resized by the user?
