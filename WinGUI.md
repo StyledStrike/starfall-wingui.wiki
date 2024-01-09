@@ -86,12 +86,12 @@ Makes so WinGUI can work on Starfall screens, by:
 - Creating a render target
 - Using stencils for clipping panels
 - Enabling chat input
-- Rendering over the whole screen.
+- Rendering the desktop over the whole screen
 - Calling `WinGUI:ConfigureDesktop` for you
 
 `w` and `h` are the resolution of the desktop space (1024 x 576 by default). It's not the same as the Starfall screen's resolution, and it's limited to 1024x1024.
 
-This mode will persist until the chip is removed.
+**This mode will persist until the chip is removed.**
 
 #### WinGUI:SetChatInputEnabled
 
